@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="love.css">
+  <title>Te amo Seyla</title>
+</head>
+<body>
+  <canvas id="heart" width="1920" height="947"></canvas>
+  <div class="message"><span id="text"></span></div>
+  <script src="script.js"></script>
+  <script>
+    // ✨ Efecto de escritura
+    const text = "💖 Te amo Seyla 💖";
+    const textElement = document.getElementById("text");
+    let i = 0;
+
+    function typeEffect() {
+      if (i < text.length) {
+        textElement.textContent += text.charAt(i);
+        i++;
+        setTimeout(typeEffect, 150); // velocidad de escritura
+      } else {
+        // cuando termina de escribirse, comienza a latir
+        textElement.classList.add("pulse");
+      }
+    }
+
+    window.onload = typeEffect;
+  </script>
+</body>
+</html>
